@@ -13,5 +13,5 @@
 * SqlSession执行数据库操作（insert、delete、update、select等）。
   * 通过id（mapper.xml文件的命名空间+sql语句的id）查找MappedStatement实例（已将sql包装起来）。
   * 将MappedStatement实例和方法入参交由Executor实例执行，返回结果。  
-  **SqlSession执行数据库操作有两种方式，一种是通过mapper.xml的id直接访问，另一种是通过面向Mapper接口方式调用。Mapper接口方式首先会返回一个代理MapperProxy，之后实际执行依然是上述步骤。**
+  **SqlSession执行数据库操作有两种方式，一种是通过mapper.xml的id直接访问，另一种是通过面向Mapper接口方式调用。Mapper接口方式首先会返回一个代理MapperProxy，实际执行方法时，通过接口包名+方法名称作为id调用SqlSession的方法，即上述步骤。这也就是为什么需要mapper.xml命名空间和sql语句id要与Mapper包名和方法名一一对应**
 * SqlSession commit/rollback事务。
