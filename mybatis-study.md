@@ -8,6 +8,10 @@
   * 从Configuration中获取Enviroment对象，再从Enviroment对象中获取事务工厂类TransactionFactory对应的实例对象。
   * TransactionFactory事务工厂类创建一个Transaction对象。
   * 通过ExecutorType类型创建与其对应的Executor执行器，该执行器会将事务对象包装起来。默认创建SimpleExecutor执行器。
-  * 将Configuration和Executor实例包装成SqlSession对象返回。**可以看出，实际执行数据库操作的是Executor对象，而事务由Transaction控制。**
+  * 将Configuration和Executor实例包装成SqlSession对象返回。  
+  **可以看出，实际执行数据库操作的是Executor对象，而事务由Transaction控制。**
 * SqlSession执行数据库操作（insert、delete、update、select等）。
+  * 通过id（mapper.xml文件的命名空间+sql语句的id）查找MappedStatement实例（已将sql包装起来）。
+  * 将MappedStatement实例和方法入参交由Executor实例执行，返回结果。  
+  **SqlSession执行数据库操作有两种方式，一种是通过mapper.xml的id直接访问，另一种是通过面向Mapper接口方式调用。Mapper接口方式首先会返回一个代理MapperProxy，之后实际执行依然是上述步骤。**
 * SqlSession commit/rollback事务。
