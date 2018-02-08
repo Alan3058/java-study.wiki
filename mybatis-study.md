@@ -8,5 +8,6 @@
   * 从Configuration中获取Enviroment对象，再从Enviroment对象中获取事务工厂类TransactionFactory对应的实例对象。
   * TransactionFactory事务工厂类创建一个Transaction对象。
   * 通过ExecutorType类型创建与其对应的Executor执行器，该执行器会将事务对象包装起来。默认创建SimpleExecutor执行器。
+  * 将Configuration和Executor实例包装成SqlSession对象返回。**可以看出，实际执行数据库操作的是Executor对象，而事务由Transaction控制。**
 * SqlSession执行数据库操作（insert、delete、update、select等）。
 * SqlSession commit/rollback事务。
