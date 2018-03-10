@@ -1,3 +1,33 @@
+###  mybatis例子
+
+> // 指定MyBatis配置文件
+String configFile = "mybatis-config.xml";
+
+// 1、指定MyBaties配置文件
+InputStream inputStream = Resources.getResourceAsStream(configFile);
+// 2、创建SqlSessionFactory()
+SqlSessionFactory sessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
+SqlSession session = null;
+try {
+	// 3、获取SqlSession
+	session = sessionFactory.openSession();
+	// 4、获取DAO接口对象
+	UserMapper userMapper = session.getMapper(UserMapper.class);
+	// 5、CRUD操作
+
+	// 5.1--查询
+	User user = userMapper.getUserById(1);
+	session.commit();
+} catch (Exception e) {
+	e.printStackTrace();
+} finally {
+	// 6、关闭SqlSession
+	if (session != null) {
+		session.close();
+	}
+}
+
+
 ###  mybatis处理流程
 * SqlSessionFactoryBuilder创建SqlSessionFactory实例。
   * SqlSessionFactoryBuilder委派XMLConfigBuilder类去解析mybatis-config.xml文件，并组装成Configuration实例。
