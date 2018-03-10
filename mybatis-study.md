@@ -1,6 +1,6 @@
 ###  mybatis例子
 
-> // 指定MyBatis配置文件
+``` // 指定MyBatis配置文件
 String configFile = "mybatis-config.xml";
 
 // 1、指定MyBaties配置文件
@@ -26,7 +26,7 @@ try {
 		session.close();
 	}
 }
-
+```
 
 ###  mybatis处理流程
 * SqlSessionFactoryBuilder创建SqlSessionFactory实例。
