@@ -1,3 +1,33 @@
+### mybatis问题
+
+1. mybatis 处理流程？
+
+1. mybatis配置文件xml处理？
+
+2. SqlSessionFactory生成？
+
+3. SqlSession生成？
+
+4. SqlSession commit 和 rollback？
+
+5. Transaction process？
+
+6. mapping xml process？
+
+7. plugin？
+
+8. exception process？
+
+9. logging process？
+LogFactory工厂创建Log实例，
+
+slf4j->commonslogging->log4j2->log4j->jdklog->nolog
+
+10. cache module？
+
+11. annotation？
+
+
 ###  mybatis例子
 
 ``` // 指定MyBatis配置文件
