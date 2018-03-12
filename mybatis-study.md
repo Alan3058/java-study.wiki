@@ -1,25 +1,28 @@
 ### mybatis问题
 
-1. mybatis 处理流程？
+1. mybatis xml配置文件处理？  
+   xml配置文件解析入口类是XMLConfigBuilder，它只提供一个parse公有方法，parse方法调用parseConfiguration方法，在该方法中会对配置文件的各个元素节点进行解析，最后将值设置到Configuration等实例中。
+   mybatis使用jdk xpath方式解析xml配置文件，mybatis入口类是XPathParser。XPathParser内有一个Document对象和XPath解析对象，通过XPath将对应节点解析成Node，然后将Node封装成mybatis的XNode对象。XNode提供了一系列访问xml元素属性、内容、子节点的接口。
 
-1. mybatis配置文件xml处理？
+2. mapper xml process？
+   ​mapper xml文件解析入口类是XMLMapperBuilder，它同样提供了一个parse公有方法去解析，它解析xml方式和配置文件的解析一样，都是使用XNode访问xml元素。
 
-2. SqlSessionFactory生成？
+3. SqlSessionFactory生成？
 
-3. SqlSession生成？
+   在解析完xml配置文件
 
-4. SqlSession commit 和 rollback？
+4. SqlSession生成？
 
-5. Transaction process？
+5. SqlSession commit 和 rollback？
 
-6. mapping xml process？
+6. Transaction process？
 
-7. plugin？
+8. plugin？
 
-8. exception process？
+9. exception process？
 
-9. logging process？
-LogFactory工厂创建Log实例，
+10. logging process？
+  LogFactory工厂创建Log实例，
 
 slf4j->commonslogging->log4j2->log4j->jdklog->nolog
 
@@ -69,9 +72,9 @@ try {
   * TransactionFactory事务工厂类创建一个Transaction对象。
   * 通过ExecutorType类型创建与其对应的Executor执行器，该执行器会将事务对象包装起来。默认创建SimpleExecutor执行器。
   * 将Configuration和Executor实例包装成SqlSession对象返回。  
-  **可以看出，实际执行数据库操作的是Executor对象，而事务由Transaction控制。**
+    **可以看出，实际执行数据库操作的是Executor对象，而事务由Transaction控制。**
 * SqlSession执行数据库操作（insert、delete、update、select等）。
   * 通过id（mapper.xml文件的命名空间+sql语句的id）查找MappedStatement实例（已将sql包装起来）。
   * 将MappedStatement实例和方法入参交由Executor实例执行，返回结果。  
-  **SqlSession执行数据库操作有两种方式，一种是通过mapper.xml的id直接访问，另一种是通过面向Mapper接口方式调用。Mapper接口方式首先会返回一个代理MapperProxy，实际执行方法时，通过接口的完全限定名+方法名称作为id调用SqlSession的方法，即上述步骤。这也就是为什么mapper.xml的命名空间和sql语句id要与Mapper接口的完全限定名和方法名各自对应**
+    **SqlSession执行数据库操作有两种方式，一种是通过mapper.xml的id直接访问，另一种是通过面向Mapper接口方式调用。Mapper接口方式首先会返回一个代理MapperProxy，实际执行方法时，通过接口的完全限定名+方法名称作为id调用SqlSession的方法，即上述步骤。这也就是为什么mapper.xml的命名空间和sql语句id要与Mapper接口的完全限定名和方法名各自对应**
 * SqlSession commit/rollback事务。
