@@ -9,7 +9,7 @@
 
 3. SqlSessionFactory生成？
 
-   在解析完xml配置文件
+   在解析完xml配置文件和mapper文件后，并将对应配置信息设入Configuration对象中。之后直接创建DefaultSqlSessionFactory实例，并将Configuration对象当做实例变量置入，以便后续直接使用。
 
 4. SqlSession生成？
 
