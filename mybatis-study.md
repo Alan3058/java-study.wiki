@@ -14,7 +14,7 @@
 4. SqlSession生成？
    SqlSessionFactory作为SqlSession的工厂类，专门用来生成SqlSession实例。工厂类首先从配置文件中获取配置的事务管理器，默认是JdbcTransactionManager，并从事务管理器中获得一个事务，之后将事务包装成Excutor，最后传给DefaulSqlSession类，并实例化。
 5. SqlSession commit 和 rollback？
-
+   SqlSession的commit和rollback操作会先调用Executor的commit和rollback方法。Executor首先会清理本地参数缓存，然后根据需要刷新MappedStatement对象，以便后续利用。
 6. Transaction process？
 
 8. plugin？
