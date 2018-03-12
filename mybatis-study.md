@@ -12,7 +12,7 @@
    在解析完xml配置文件和mapper文件后，并将对应配置信息设入Configuration对象中。之后直接创建DefaultSqlSessionFactory实例，并将Configuration对象当做实例变量置入，以便后续直接使用。
 
 4. SqlSession生成？
-
+   SqlSessionFactory作为SqlSession的工厂类，专门用来生成SqlSession实例。工厂类首先从配置文件中获取配置的事务管理器，默认是JdbcTransactionManager，并从事务管理器中获得一个事务，之后将事务包装成Excutor，最后传给DefaulSqlSession类，并实例化。
 5. SqlSession commit 和 rollback？
 
 6. Transaction process？
