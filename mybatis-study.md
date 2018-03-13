@@ -5,7 +5,7 @@
    mybatis使用jdk xpath方式解析xml配置文件，mybatis入口类是XPathParser。XPathParser内有一个Document对象和XPath解析对象，通过XPath将对应节点解析成Node，然后将Node封装成mybatis的XNode对象。XNode提供了一系列访问xml元素属性、内容、子节点的接口。
 
 2. mapper xml process？
-   ​mapper xml文件解析入口类是XMLMapperBuilder，它同样提供了一个parse公有方法去解析，它解析xml方式和配置文件的解析一样，都是使用XNode访问xml元素。
+   ​mapper xml文件解析入口类是XMLMapperBuilder，它同样提供了一个parse公有方法去解析，它解析xml方式和配置文件的解析一样，都是使用XNode访问xml元素。主要解析cache、parameterMap、resultMap、sql、select、insert、update、delete节点。其中select|insert|update|delete都交由XMLStatementBuilder解析，每个节点对应一个MappedStatement实例。
 
 3. SqlSessionFactory生成？
 
@@ -14,9 +14,9 @@
 4. SqlSession生成？
    SqlSessionFactory作为SqlSession的工厂类，专门用来生成SqlSession实例。工厂类首先从配置文件中获取配置的事务管理器，默认是JdbcTransactionManager，并从事务管理器中获得一个事务，之后将事务包装成Excutor，最后传给DefaulSqlSession类，并实例化。
 5. SqlSession commit 和 rollback？
-   SqlSession的commit和rollback操作会先调用Executor的commit和rollback方法。Executor首先会清理本地参数缓存，然后根据需要刷新MappedStatement对象，以便后续利用。
+   SqlSession的commit和rollback操作会先调用Executor的commit和rollback方法。Executor首先会做一些清理工作（清理本地缓存），然后再执行commit或者rollback操作。
 6. Transaction process？
-
+   mybatis提供了两个事务实现，分别是JdbcTransaction和ManagedTransaction。JdbcTransaction是直接使用jdbc的提交和回滚，依赖于从数据源获取的连接来管理事务；ManagedTransaction事务交由容器来管理（比如tomcat、jetty），并且他的的commit和rollback方法都是空实现。
 8. plugin？
 
 9. exception process？
