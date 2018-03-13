@@ -18,13 +18,11 @@
 6. Transaction process？
    mybatis提供了两个事务实现，分别是JdbcTransaction和ManagedTransaction。JdbcTransaction是直接使用jdbc的提交和回滚，依赖于从数据源获取的连接来管理事务；ManagedTransaction事务交由容器来管理（比如tomcat、jetty），并且他的的commit和rollback方法都是空实现。
 8. plugin？
-
+   mybatis的插件机制是由jdk的动态代理实现，只提供了四个接口可以被代理：ParameterHandler、StatementHandler、ResultSetHandler和Executor，它们分别是处理参数、处理sql、处理结果集、执行器。即我们可以自定义处理参数逻辑、自定义处理sql、自定义处理执行结果、自定义执行过程。
 9. exception process？
 
 10. logging process？
-  LogFactory工厂创建Log实例，
-
-slf4j->commonslogging->log4j2->log4j->jdklog->nolog
+  mybatis提供了统一的Log日志接口，去支持市面上大部分主流的日志框架，该接口。其实现原理是在应用启动时去加载各个日志系统的关键类，如果加载成功，则表示使用该日志框架，其加载顺序是slf4j->commonslogging->log4j2->log4j->jdklog->nolog。
 
 10. cache module？
 
