@@ -17,15 +17,17 @@
 6. Transaction process？  
    mybatis提供了两个事务实现，分别是JdbcTransaction和ManagedTransaction。JdbcTransaction是直接使用jdbc的提交和回滚，依赖于从数据源获取的连接来管理事务；ManagedTransaction事务交由容器来管理（比如tomcat、jetty），并且他的的commit和rollback方法都是空实现。
 7. plugin？  
-   mybatis的插件机制是由jdk的动态代理实现，只提供了四个接口可以被代理：ParameterHandler、StatementHandler、ResultSetHandler和Executor，它们分别是处理参数、处理sql、处理结果集、执行器。即我们可以自定义处理参数逻辑、自定义处理sql、自定义处理执行结果、自定义执行过程。
+   mybatis的插件机制是由jdk的动态代理实现，只提供了四个接口可以被代理：ParameterHandler、StatementHandler、ResultSetHandler和Executor，它们分别是处理参数、处理sql、处理结果集、执行器。即我们可以自定义处理参数逻辑、自定义处理sql、自定义处理执行结果、自定义执行过程。  
+   mybatis提供了插件链InterceptorChain类，去存储所有的插件Interceptor。将插件注入到这些接口的入口是Configuration的newParameterHandler、newResultSetHandler、newStatementHandler、newExecutor，它们都调用了InterceptorChain的pluginAll去将插件注入到对应处理实例中。
+   mybatis还提供了Plugin类，封装了动态代理目标对象，以便支持插件功能。
+
 8. exception process？  
    mybatis定义了PersistenceException异常基类，并且在每个包（模块）中都定义了对应的异常，它们都是PersistenceException的子类。同时mybatis提供了ExceptionFactory工厂类，该类只有一个公有静态方法wrapException，它的作用是将各种异常包装统一包装成PersistenceException实例。
 9. logging process？  
   mybatis提供了统一的Log日志接口，去支持市面上大部分主流的日志框架，该接口。其实现原理是在应用启动时去加载各个日志系统的关键类，如果加载成功，则表示使用该日志框架，其加载顺序是slf4j->commonslogging->log4j2->log4j->jdklog->nolog。入口类是LogFactory。
-10. cache module？
-
-11. annotation？
-
+10. annotation？  
+   在配置了扫描mapperClass类或者package时，mybatis会去扫描对应java类或者package，然后调用XMLAnnotationBuilder去扫描对应的Mapper类并解析。调用入口是XMLConfigBuilder的mapperElement方法，主要通过反射获取注解及注解上的信息。比如Select注解（它的value值就是sql），mybatis会将sql值解析到MappedStatement对象中。
+11. cache module？  
 
 ###  mybatis例子
 
