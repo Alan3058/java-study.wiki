@@ -4,26 +4,24 @@
    xml配置文件解析入口类是XMLConfigBuilder，它只提供一个parse公有方法，parse方法调用parseConfiguration方法，在该方法中会对配置文件的各个元素节点进行解析，最后将值设置到Configuration等实例中。
    mybatis使用jdk xpath方式解析xml配置文件，mybatis入口类是XPathParser。XPathParser内有一个Document对象和XPath解析对象，通过XPath将对应节点解析成Node，然后将Node封装成mybatis的XNode对象。XNode提供了一系列访问xml元素属性、内容、子节点的接口。
 
-2. mapper xml process？
+2. mapper xml process？  
    ​mapper xml文件解析入口类是XMLMapperBuilder，它同样提供了一个parse公有方法去解析，它解析xml方式和配置文件的解析一样，都是使用XNode访问xml元素。主要解析cache、parameterMap、resultMap、sql、select、insert、update、delete节点。其中select|insert|update|delete都交由XMLStatementBuilder解析，每个节点对应一个MappedStatement实例。
 
-3. SqlSessionFactory生成？
-
+3. SqlSessionFactory生成？  
    在解析完xml配置文件和mapper文件后，并将对应配置信息设入Configuration对象中。之后直接创建DefaultSqlSessionFactory实例，并将Configuration对象当做实例变量置入，以便后续直接使用。
 
-4. SqlSession生成？
+4. SqlSession生成？  
    SqlSessionFactory作为SqlSession的工厂类，专门用来生成SqlSession实例。工厂类首先从配置文件中获取配置的事务管理器，默认是JdbcTransactionManager，并从事务管理器中获得一个事务，之后将事务包装成Excutor，最后传给DefaulSqlSession类，并实例化。
-5. SqlSession commit 和 rollback？
+5. SqlSession commit 和 rollback？  
    SqlSession的commit和rollback操作会先调用Executor的commit和rollback方法。Executor首先会做一些清理工作（清理本地缓存），然后再执行commit或者rollback操作。
-6. Transaction process？
+6. Transaction process？  
    mybatis提供了两个事务实现，分别是JdbcTransaction和ManagedTransaction。JdbcTransaction是直接使用jdbc的提交和回滚，依赖于从数据源获取的连接来管理事务；ManagedTransaction事务交由容器来管理（比如tomcat、jetty），并且他的的commit和rollback方法都是空实现。
-8. plugin？
+7. plugin？  
    mybatis的插件机制是由jdk的动态代理实现，只提供了四个接口可以被代理：ParameterHandler、StatementHandler、ResultSetHandler和Executor，它们分别是处理参数、处理sql、处理结果集、执行器。即我们可以自定义处理参数逻辑、自定义处理sql、自定义处理执行结果、自定义执行过程。
-9. exception process？
-
-10. logging process？
-  mybatis提供了统一的Log日志接口，去支持市面上大部分主流的日志框架，该接口。其实现原理是在应用启动时去加载各个日志系统的关键类，如果加载成功，则表示使用该日志框架，其加载顺序是slf4j->commonslogging->log4j2->log4j->jdklog->nolog。
-
+8. exception process？  
+   mybatis定义了PersistenceException异常基类，并且在每个包（模块）中都定义了对应的异常，它们都是PersistenceException的子类。同时mybatis提供了ExceptionFactory工厂类，该类只有一个公有静态方法wrapException，它的作用是将各种异常包装统一包装成PersistenceException实例。
+9. logging process？  
+  mybatis提供了统一的Log日志接口，去支持市面上大部分主流的日志框架，该接口。其实现原理是在应用启动时去加载各个日志系统的关键类，如果加载成功，则表示使用该日志框架，其加载顺序是slf4j->commonslogging->log4j2->log4j->jdklog->nolog。入口类是LogFactory。
 10. cache module？
 
 11. annotation？
