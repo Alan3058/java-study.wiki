@@ -28,7 +28,7 @@
 10. annotation？  
    在配置了扫描mapperClass类或者package时，mybatis会去扫描对应java类或者package，然后调用XMLAnnotationBuilder去扫描对应的Mapper类并解析。调用入口是XMLConfigBuilder的mapperElement方法，主要通过反射获取注解及注解上的信息。比如Select注解（它的value值就是sql），mybatis会将sql值解析到MappedStatement对象中。
 11. cache module？  
-
+   mybatis提供了Cache接口去实现缓存，并且提供了一个默认缓存实现PerpetualCache，它内部使用一个map变量去缓存数据。不仅如此，mybatis还提供了CacheKey去支持缓存key的实现。
 ###  mybatis例子
 
 ``` // 指定MyBatis配置文件
