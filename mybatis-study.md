@@ -77,4 +77,4 @@ try {
   * 将MappedStatement实例和方法入参交由Executor实例执行，返回结果。  
     **SqlSession执行数据库操作有两种方式，一种是通过mapper.xml的id直接访问，另一种是通过面向Mapper接口方式调用。Mapper接口方式首先会返回一个代理MapperProxy，实际执行方法时，通过接口的完全限定名+方法名称作为id调用SqlSession的方法，即上述步骤。这也就是为什么mapper.xml的命名空间和sql语句id要与Mapper接口的完全限定名和方法名各自对应**
 * SqlSession commit/rollback事务。  
-  sqlSession.commit/roolback->executor.commit/rollback->transaction.commit/rollback->connection->commit->rollback
+  sqlSession.commit/rollback->executor.commit/rollback->transaction.commit/rollback->connection->commit->rollback
