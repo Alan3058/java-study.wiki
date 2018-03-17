@@ -29,7 +29,7 @@
    在配置了扫描mapperClass类或者package时，mybatis会去扫描对应java类或者package，然后调用XMLAnnotationBuilder去扫描对应的Mapper类并解析。调用入口是XMLConfigBuilder的mapperElement方法，主要通过反射获取注解及注解上的信息。比如Select注解（它的value值就是sql），mybatis会将sql值解析到MappedStatement对象中。
 11. cache module？  
    mybatis提供了Cache接口去实现缓存，并且提供了一个默认缓存实现PerpetualCache，它内部使用一个map变量去缓存数据。不仅如此，mybatis还提供了CacheKey去支持缓存key的实现。根据缓存的特性，mybatis还提供了一系列装饰器Cache实现类去加强Cache的功能，这些类都在decorators包中，比如LruCache、FifoCache、BlockingCache等（从名字上可以知道他们的作用）。  
-   再有了缓存实现的类的情况下，mybatis支持两个纬度的缓存，一个是SqlSession级别，另一个是SqlSessionFactory级别。分别表示同一个SqlSession下的相同MappedStatement和参数执行多次，实际只会执行一条sql;同一个SqlSessionFactory下的相同MappedStatement和参数执行多次，最终会执行一条sql。
+   再有了缓存实现的类的情况下，mybatis支持两个纬度的缓存，一个是SqlSession级别，另一个是SqlSessionFactory级别。分别表示同一个SqlSession下的相同MappedStatement和参数执行多次，实际只会执行一条sql;同一个SqlSessionFactory下的相同MappedStatement和参数执行多次，最终只会执行一条sql。
 ###  mybatis例子
 
 ``` // 指定MyBatis配置文件
@@ -76,4 +76,5 @@ try {
   * 通过id（mapper.xml文件的命名空间+sql语句的id）查找MappedStatement实例（已将sql包装起来）。
   * 将MappedStatement实例和方法入参交由Executor实例执行，返回结果。  
     **SqlSession执行数据库操作有两种方式，一种是通过mapper.xml的id直接访问，另一种是通过面向Mapper接口方式调用。Mapper接口方式首先会返回一个代理MapperProxy，实际执行方法时，通过接口的完全限定名+方法名称作为id调用SqlSession的方法，即上述步骤。这也就是为什么mapper.xml的命名空间和sql语句id要与Mapper接口的完全限定名和方法名各自对应**
-* SqlSession commit/rollback事务。
+* SqlSession commit/rollback事务。  
+  sqlSession.commit/roolback->executor.commit/rollback->transaction.commit/rollback->connection->commit->rollback
