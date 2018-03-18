@@ -25,6 +25,7 @@
    mybatis定义了PersistenceException异常基类，并且在每个包（模块）中都定义了对应的异常，它们都是PersistenceException的子类。同时mybatis提供了ExceptionFactory工厂类，该类只有一个公有静态方法wrapException，它的作用是将各种异常包装统一包装成PersistenceException实例。
 9. logging process？  
   mybatis提供了统一的Log日志接口，并且支持四种日志级别（error、debug、trace、warn），通过**适配器模式**去适配目前市面上大部分主流的日志框架。其实现原理是在应用启动时去加载各个日志框架的实现类，如果加载成功，则表示使用该日志框架，其加载顺序是slf4j->commonslogging->log4j2->log4j->jdklog->nolog。入口类LogFactory。
+  有了日志工厂类，mybatis对jdbc的Connection、Statement、PreparedStatement、ResultSet接口进行动态代理，并为它们增加日志记录功能。详见代理实现类是ConnectionLogger、StatementLogger、PreparedStatementLogger、ResultSetLogger。
 10. annotation？  
    在配置了扫描mapperClass类或者package时，mybatis会去扫描对应java类或者package，然后调用XMLAnnotationBuilder去扫描对应的Mapper类并解析。调用入口是XMLConfigBuilder的mapperElement方法，主要通过反射获取注解及注解上的信息。比如Select注解（它的value值就是sql），mybatis会将sql值解析到MappedStatement对象中。
 11. cache module？  
