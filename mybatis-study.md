@@ -3,7 +3,7 @@
 1. mybatis xml配置文件处理？  
    xml配置文件解析入口类是XMLConfigBuilder，它只提供一个parse公有方法，parse方法调用parseConfiguration方法，在该方法中会对配置文件的各个元素节点进行解析，最后将值设置到Configuration等实例中。
    mybatis使用jdk xpath方式解析xml配置文件，mybatis入口类是XPathParser。XPathParser内有一个Document对象和XPath解析对象，通过XPath将对应节点解析成Node，然后将Node封装成mybatis的XNode对象。XNode提供了一系列访问xml元素属性、内容、子节点的接口。
-   XMLConfigBuilder->XNode->
+   XMLConfigBuilder->XPathParser->XNode->Node(W3c node解析)
 2. mapper xml process？  
    ​mapper xml文件解析入口类是XMLMapperBuilder，它同样提供了一个parse公有方法去解析，它解析xml方式和配置文件的解析一样，都是使用XNode访问xml元素。主要解析cache、parameterMap、resultMap、sql、select、insert、update、delete节点。其中select|insert|update|delete都交由XMLStatementBuilder解析，每个节点对应一个MappedStatement实例。
 
