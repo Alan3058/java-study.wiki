@@ -8,7 +8,7 @@
    mybatis使用jdk xpath方式解析xml配置文件，mybatis入口类是XPathParser。XPathParser内有一个Document对象和XPath解析对象，通过XPath将对应节点解析成Node，然后将Node封装成mybatis的XNode对象。XNode提供了一系列访问xml元素属性、内容、子节点的接口。  
    XMLConfigBuilder->XPathParser->XNode->Node(W3c node解析)
 2. mapper xml process？  
-   ​mapper xml文件解析入口类是XMLMapperBuilder，它同样提供了一个parse公有方法去解析，它解析xml方式和配置文件的解析一样，都是使用XNode访问xml元素。主要解析cache、parameterMap、resultMap、sql、select、insert、update、delete节点。其中select|insert|update|delete都交由XMLStatementBuilder解析，每个节点对应一个MappedStatement实例。
+   ​mapper xml文件解析入口类是XMLMapperBuilder，它同样提供了一个parse公有方法去解析，它解析xml方式和配置文件的解析一样，都是使用XNode访问xml元素。主要解析cache、parameterMap、resultMap、sql、select、insert、update、delete节点。其中select|insert|update|delete都交由XMLStatementBuilder解析，每个节点对应一个MappedStatement实例。MappedStatement表示一个完整的sql块，它包含sql命令类型、sql源、参数类型、结果集映射、缓存等信息。一般实现自定义分页插件时，可以构造一个MappedStatement去查询总记录数。
 
 3. SqlSessionFactory生成？  
    在解析完xml配置文件和mapper文件后，并将对应配置信息设入Configuration对象中。之后直接创建DefaultSqlSessionFactory实例，并将Configuration对象当做实例变量置入，以便后续直接使用。
@@ -27,7 +27,7 @@
 8. exception process？  
    mybatis定义了PersistenceException异常基类，并且在每个包（模块）中都定义了对应的异常，它们都是PersistenceException的子类。同时mybatis提供了ExceptionFactory工厂类，该类只有一个公有静态方法wrapException，它的作用是将各种异常包装统一包装成PersistenceException实例。
 9. logging process？  
-  mybatis提供了统一的Log日志接口，并且支持四种日志级别（error、debug、trace、warn），通过**适配器模式**去适配目前市面上大部分主流的日志框架。其实现原理是在应用启动时去加载各个日志框架的实现类，如果加载成功，则表示使用该日志框架，其加载顺序是slf4j->commonslogging->log4j2->log4j->jdklog->nolog。入口类LogFactory。
+  mybatis提供了统一的Log日志接口，并且支持四种日志级别（error、debug、trace、warn），通过**适配器模式**去适配目前市面上大部分主流的日志框架。其实现原理是在应用启动时去加载各个日志框架的实现类，如果加载成功，则表示使用该日志框架，其加载顺序是slf4j->commonslogging->log4j2->log4j->jdklog->nolog。入口类LogFactory。  
   有了日志工厂类，mybatis对jdbc的Connection、Statement、PreparedStatement、ResultSet接口进行动态代理，并为它们增加日志记录功能。详见代理实现类是ConnectionLogger、StatementLogger、PreparedStatementLogger、ResultSetLogger。
 10. annotation？  
    在配置了扫描mapperClass类或者package时，mybatis会去扫描对应java类或者package，然后调用XMLAnnotationBuilder去扫描对应的Mapper类并解析。调用入口是XMLConfigBuilder的mapperElement方法，主要通过反射获取注解及注解上的信息。比如Select注解（它的value值就是sql），mybatis会将sql值解析到MappedStatement对象中。
